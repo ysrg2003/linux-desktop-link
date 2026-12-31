@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Desktop session</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center}
+.card{max-width:560px;background:#1e293b;padding:28px;border-radius:16px;box-shadow:0 10px 30px #0004}
+a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>جلسة سطح المكتب غير نشطة</h1>
+<p>المساحة الافتراضية/الجلسة الحالية لم تبدأ بعد أو انتهت. استخدم رابط Telegram/التحديث عند بدء الجلسة الجديدة.</p>
+<p><a href="#" id="target" target="_blank" rel="noopener">فتح السطح</a></p>
+<p id="status">...</p>
+</div>
+<script>
+const TARGET = "";
+const status = document.getElementById("status");
+const link = document.getElementById("target");
+if (TARGET) {
+  link.href = TARGET;
+  status.textContent = "جارٍ الانتقال...";
+  location.replace(TARGET);
+} else {
+  status.textContent = "لا يوجد جلسة نشطة حاليًا.";
+}
+</script>
+</body>
+</html>
